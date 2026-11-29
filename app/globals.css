@@ -32,17 +32,30 @@ h1, h2, h3, h4 {
   }
 }
 
+.brand-marquee {
+  overflow: hidden;
+}
+
 .brand-marquee-track {
   display: flex;
   width: max-content;
-  animation: brand-scroll 25s linear infinite;
+  animation: brand-scroll 60s linear infinite;
 }
 
 .brand-marquee-group {
   display: flex;
   flex: none;
-  gap: 1rem;
-  padding-right: 1rem;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.brand-marquee-item {
+  display: flex;
+  flex: none;
+  width: 10rem;
+  height: 4.5rem;
+  align-items: center;
+  justify-content: center;
 }
 
 .brand-marquee:hover .brand-marquee-track,
@@ -57,6 +70,13 @@ h1, h2, h3, h4 {
 
 @media (prefers-reduced-motion: reduce) {
   .brand-marquee-track { animation: none; }
+  .brand-marquee-control { display: none; }
+}
+
+@media (max-width: 767px) {
+  .brand-marquee { overflow-x: auto; }
+  .brand-marquee-track { animation: none; }
+  .brand-marquee-group:nth-child(2) { display: none; }
 }
 
 @layer components {

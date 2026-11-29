@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <g fill="none" stroke="#a88437" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M76 10l5 5 9-8 9 8 5-5-2 13H78z" fill="#a88437"/>
+    <ellipse cx="90" cy="39" rx="20" ry="23"/>
+    <path d="M79 54l11-27 11 27M83 45h14"/>
+  </g>
+  <text x="90" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2" fill="#a88437">AZMAK</text>
+</svg>
