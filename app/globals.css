@@ -58,9 +58,12 @@ h1, h2, h3, h4 {
   justify-content: center;
 }
 
-.brand-marquee:hover .brand-marquee-track,
-.brand-marquee:focus-within .brand-marquee-track {
+.brand-marquee:has(:focus-visible) .brand-marquee-track {
   animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .brand-marquee:hover .brand-marquee-track { animation-play-state: paused; }
 }
 
 @keyframes brand-scroll {
@@ -68,10 +71,6 @@ h1, h2, h3, h4 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brand-marquee-track { animation: none; }
-}
-
-@media (max-width: 767px) {
   .brand-marquee { overflow-x: auto; }
   .brand-marquee-track { animation: none; }
   .brand-marquee-group:nth-child(2) { display: none; }
