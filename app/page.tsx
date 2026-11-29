@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Store, Boxes, Building2, Truck, MessageCircle } from "lucide-react";
 import Hero from "@/components/Hero";
+import OfferPopup from "@/components/OfferPopup";
 import BrandStrip from "@/components/BrandStrip";
 import BrandCard from "@/components/BrandCard";
 import CategoryCard from "@/components/CategoryCard";
@@ -64,6 +65,7 @@ export default async function Home() {
   return (
     <main className="space-y-14 pb-16 sm:space-y-16">
       <Hero featuredProducts={featuredProducts} imageOverrides={imageOverrides} />
+      <OfferPopup />
       <BrandStrip brands={brands} />
 
       {/* Shop: categories on the left, popular products on the right */}
