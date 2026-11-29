@@ -18,7 +18,8 @@ export async function getSharedProducts(): Promise<Product[]> {
     const normalized = value.map((product) => {
       const category = getProductCategorySlug(product);
       const items = Array.isArray(product.items) ? product.items : [];
-      return category !== product.category || items !== product.items ? { ...product, category, items } : product;
+      const brand = product.brand === "Delux" ? "Deluxe" : product.brand;
+      return category !== product.category || items !== product.items || brand !== product.brand ? { ...product, category, items, brand } : product;
     });
     if (normalized.some((product, index) => product !== value[index])) {
       await saveSharedProducts(normalized);
@@ -62,6 +63,8 @@ export const getSharedCompany = cache(async (): Promise<CompanyInfo> => {
         (overlay as Record<string, string>)[key] = value;
       }
     }
+    // Normalize values saved by older versions without replacing a custom admin edit.
+    if (overlay.branch2Phone === "+966 0595 223 621") overlay.branch2Phone = company.branch2Phone;
     return { ...company, ...overlay };
   } catch {
     return company;

@@ -20,7 +20,7 @@ export const SITE_KEYWORDS = [
   "filing systems Saudi Arabia",
   "whiteboards Riyadh",
   "Super Deal distributor",
-  "Delux stationery Saudi Arabia",
+  "Deluxe stationery Saudi Arabia",
   "Azmak stationery",
   "bulk stationery quote Riyadh",
   "tender stationery supply Saudi Arabia",

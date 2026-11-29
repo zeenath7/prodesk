@@ -2,14 +2,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Store, Boxes, Building2, Truck, MessageCircle } from "lucide-react";
 import Hero from "@/components/Hero";
+import BrandStrip from "@/components/BrandStrip";
 import BrandCard from "@/components/BrandCard";
 import CategoryCard from "@/components/CategoryCard";
-import { categories, brands, products } from "@/data/catalog";
-import { getSharedCompany } from "@/lib/catalog-storage";
+import { categories, brands } from "@/data/catalog";
+import { getSharedCompany, getSharedProducts } from "@/lib/catalog-storage";
 import { MARKETING_PRODUCT_COUNT } from "@/lib/seo";
 import { getProductImageMap } from "@/lib/product-images";
 import { waLink } from "@/lib/utils";
-import { getSharedProducts } from "@/lib/catalog-storage";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -58,9 +58,13 @@ export default async function Home() {
   const sharedProducts = await getSharedProducts();
   const imageOverrides = await getProductImageMap();
   const company = await getSharedCompany();
+  const featuredProducts = ["magnetic-clips", "expanding-file", "white-board-marker"]
+    .map((slug) => sharedProducts.find((product) => product.slug === slug))
+    .filter((product): product is (typeof sharedProducts)[number] => Boolean(product));
   return (
     <main className="space-y-14 pb-16 sm:space-y-16">
-      <Hero />
+      <Hero featuredProducts={featuredProducts} imageOverrides={imageOverrides} />
+      <BrandStrip brands={brands} />
 
       {/* Shop: categories on the left, popular products on the right */}
       <section id="categories" className="container-x scroll-mt-24">
@@ -75,7 +79,7 @@ export default async function Home() {
 
       {/* Brands */}
       <section id="brands" className="container-x scroll-mt-24">
-        <Heading title="Our brands" sub="Official national distributor for Super Deal and Delux, plus our in-house brand Azmak." />
+        <Heading title="Our brands" sub="Official national distributor for Super Deal and Deluxe, plus our in-house brand Azmak." />
         <div className="mt-6 grid gap-5 sm:grid-cols-3">
           {brands.map((b) => <BrandCard key={b.name} brand={b} />)}
         </div>
@@ -114,7 +118,7 @@ export default async function Home() {
           </div>
           <div className="space-y-4 lg:col-span-7">
             <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">About ProDesk Office Stationery</h2>
-            <p className="text-sm leading-relaxed text-slate-600">Formerly Blue Crystal Stationery, ProDesk has grown over 15 years into a trusted commercial stationery supplier in Saudi Arabia. We are national distributors for <strong>Super Deal</strong> and <strong>Delux</strong> and make our own brand <strong>Azmak</strong>.</p>
+            <p className="text-sm leading-relaxed text-slate-600">Formerly Blue Crystal Stationery, ProDesk has grown over 15 years into a trusted commercial stationery supplier in Saudi Arabia. We are national distributors for <strong>Super Deal</strong> and <strong>Deluxe</strong> and make our own brand <strong>Azmak</strong>.</p>
             <div className="grid grid-cols-3 gap-2 border-t border-slate-200 pt-4 text-center sm:gap-4 sm:text-left">
               <div><p className="text-xl font-extrabold text-slate-900 sm:text-3xl">15+</p><p className="mt-0.5 text-[10px] leading-tight text-slate-500 sm:text-xs">Years in Saudi market</p></div>
               <div><p className="text-xl font-extrabold text-brand sm:text-3xl">{MARKETING_PRODUCT_COUNT}</p><p className="mt-0.5 text-[10px] leading-tight text-slate-500 sm:text-xs">Products</p></div>

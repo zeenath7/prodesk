@@ -32,6 +32,33 @@ h1, h2, h3, h4 {
   }
 }
 
+.brand-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: brand-scroll 25s linear infinite;
+}
+
+.brand-marquee-group {
+  display: flex;
+  flex: none;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+.brand-marquee:hover .brand-marquee-track,
+.brand-marquee:focus-within .brand-marquee-track,
+.brand-marquee-paused .brand-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes brand-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee-track { animation: none; }
+}
+
 @layer components {
   .container-x {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;

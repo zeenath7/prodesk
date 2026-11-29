@@ -23,6 +23,7 @@ import ProductPhoto from "@/components/ProductPhoto";
 export default function EnquiryForm() {
   const searchParams = useSearchParams();
   const urlProduct = searchParams?.get("product") ?? "";
+  const offer = searchParams?.get("offer") === "super-deal";
   const { items, removeItem, updateQuantity, clearCart, totalCount } = useQuoteCart();
   const company = useCompany();
 
@@ -36,7 +37,7 @@ export default function EnquiryForm() {
     urgency: "Standard (3-5 days)",
     manualProduct: urlProduct,
     manualQuantity: "1",
-    message: "",
+    message: offer ? "I am contacting Super Deal through the website to request the 10% discount." : "",
   });
 
   const [submitted, setSubmitted] = useState(false);
@@ -47,6 +48,12 @@ export default function EnquiryForm() {
       setFormData((prev) => ({ ...prev, manualProduct: urlProduct }));
     }
   }, [urlProduct, formData.manualProduct]);
+
+  useEffect(() => {
+    if (offer) {
+      setFormData((prev) => prev.message ? prev : { ...prev, message: "I am contacting Super Deal through the website to request the 10% discount." });
+    }
+  }, [offer]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>

@@ -1,21 +1,32 @@
 import Link from "next/link";
-import Image from "next/image";
-import { Check, ArrowRight, MessageCircle } from "lucide-react";
+import { Check, ArrowRight, MessageCircle, Tag } from "lucide-react";
 import { waLink } from "@/lib/utils";
 import { getSharedCompany } from "@/lib/catalog-storage";
+import ProductPhoto from "@/components/ProductPhoto";
+import type { Product } from "@/types";
 
 const trustPoints = [
-  "National agent for Super Deal & Delux",
+  "National agent for Super Deal & Deluxe",
   "Official ZATCA tax invoicing & VAT compliant",
   "Two Al-Malaz distribution showrooms in Riyadh",
   "Master carton wholesale rates for bulk orders",
 ];
 
-export default async function Hero() {
+export default async function Hero({ featuredProducts, imageOverrides }: { featuredProducts: Product[]; imageOverrides: Record<string, string> }) {
   const company = await getSharedCompany();
   return (
     <section className="bg-white border-b border-slate-200">
       <div className="container-x py-10 sm:py-14 lg:py-16">
+        <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="flex items-start gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-200 text-amber-900"><Tag className="h-5 w-5" aria-hidden="true" /></span>
+            <div>
+              <p className="text-lg font-extrabold text-slate-900">Get 10% off with Super Deal</p>
+              <p className="text-sm text-slate-700">Contact Super Deal through this website to request your 10% discount.</p>
+            </div>
+          </div>
+          <Link href="/enquiry?offer=super-deal" className="btn-primary shrink-0">Contact us for the offer <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+        </div>
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Business Value Proposition */}
           <div className="lg:col-span-7 space-y-6">
@@ -24,7 +35,7 @@ export default async function Hero() {
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-              ProDesk is a wholesale stationery supplier in Riyadh, serving businesses, schools, universities, and retailers across Saudi Arabia with quality office and school stationery. Authorized distributor of <strong>Super Deal</strong> and <strong>Delux</strong>, with our in-house brand <strong>Azmak</strong>.
+              ProDesk is a wholesale stationery supplier in Riyadh, serving businesses, schools, universities, and retailers across Saudi Arabia with quality office and school stationery. Authorized distributor of <strong>Super Deal</strong> and <strong>Deluxe</strong>, with our in-house brand <strong>Azmak</strong>.
             </p>
 
             {/* Action Buttons */}
@@ -64,30 +75,22 @@ export default async function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Grounded Professional Hero Image */}
+          {/* Right Column: featured products visible on arrival */}
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white p-2 shadow-sm">
-              <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-slate-100">
-                <Image
-                  src="/hero-stationery-home-v2.png"
-                  alt="ProDesk office stationery products and warehouse inventory"
-                  width={1200}
-                  height={800}
-                  className="h-full w-full object-cover"
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                />
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 shadow-sm sm:p-5">
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <div><p className="text-xs font-bold uppercase tracking-widest text-brand">Featured products</p><p className="mt-1 text-sm text-slate-600">Explore our stationery range</p></div>
+                <Link href="/products" className="shrink-0 text-xs font-bold text-brand hover:underline">See all <span aria-hidden="true">→</span></Link>
               </div>
-
-              {/* Clean caption card beneath photo */}
-              <div className="p-3 text-xs text-slate-600 flex items-center justify-between">
-                <div>
-                  <p className="font-bold text-slate-900">ProDesk Showroom &amp; Distribution Hub</p>
-                  <p className="text-slate-500">Talha Bin Malik St &amp; Al Hawari, Riyadh</p>
-                </div>
-                <Link href="/contact" className="font-semibold text-brand hover:underline">
-                  View Location →
-                </Link>
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                {featuredProducts.map((product) => (
+                  <Link key={product.slug} href={`/products/${product.slug}`} className="group min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 transition-colors hover:border-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand">
+                    <div aria-hidden="true" className="relative aspect-square overflow-hidden rounded-lg bg-white">
+                      <ProductPhoto slug={product.slug} name={product.name} src={imageOverrides[product.slug]} className="absolute inset-0 transition-transform group-hover:scale-105" />
+                    </div>
+                    <p className="mt-2 line-clamp-2 min-h-8 text-[11px] font-semibold leading-4 text-slate-800 sm:text-xs">{product.name}</p>
+                  </Link>
+                ))}
               </div>
             </div>
           </div>

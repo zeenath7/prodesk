@@ -7,7 +7,7 @@ const brandDetails: Record<string, { role: string; desc: string }> = {
     role: "Official National Distributor (Saudi Arabia)",
     desc: "Commercial desktop accessories, magnetic whiteboards with rolling stands, sharpeners, dispensers, and cash & key security boxes.",
   },
-  Delux: {
+  Deluxe: {
     role: "Official National Distributor (Saudi Arabia)",
     desc: "Heavy-duty lever arch marble box files, expanding files, cardboard & PVC numerical/alphabetical dividers, and sheet protectors.",
   },
