@@ -59,6 +59,8 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 767px) {
+  .brand-marquee { overflow-x: auto; overscroll-behavior-x: contain; }
+  .brand-marquee-track { animation: none; }
   .brand-marquee-group { gap: 0.5rem; padding-right: 0.5rem; }
   .brand-marquee-item { width: 8.25rem; height: 4rem; }
 }
