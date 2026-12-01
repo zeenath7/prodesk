@@ -39,8 +39,13 @@ export async function PUT(request: NextRequest) {
     }
   }
   try {
-    await saveSharedProducts(body.products);
-    const response = NextResponse.json({ ok: true });
+    const existingSlugs = new Set((await getSharedProducts()).map((product) => product.slug));
+    const ordered = [
+      ...body.products.filter((product) => !existingSlugs.has(product.slug)),
+      ...body.products.filter((product) => existingSlugs.has(product.slug)),
+    ];
+    await saveSharedProducts(ordered);
+    const response = NextResponse.json({ ok: true, products: ordered });
     response.headers.set("Cache-Control", "no-store");
     return response;
   } catch {

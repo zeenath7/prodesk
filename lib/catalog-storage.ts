@@ -32,7 +32,7 @@ export async function getSharedProducts(): Promise<Product[]> {
           RETURNING content_key
         )
         UPDATE site_content
-        SET content = content || ${JSON.stringify([addition])}::jsonb, updated_at = NOW()
+        SET content = ${JSON.stringify([addition])}::jsonb || content, updated_at = NOW()
         WHERE content_key = 'products'
           AND EXISTS (SELECT 1 FROM claim)
           AND NOT EXISTS (

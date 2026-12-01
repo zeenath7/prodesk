@@ -96,7 +96,7 @@ export default function AdminPanel() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? "Could not save products.");
-      setItems(next);
+      setItems(Array.isArray(data.products) ? data.products as Product[] : next);
       flashSaved();
       return true;
     } catch (error) {
