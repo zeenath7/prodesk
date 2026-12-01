@@ -54,6 +54,19 @@ export const defaultPromotions: Promotion[] = [
     showInPopup: false,
     showInHighlights: true,
   },
+  {
+    id: "super-deal-correction-fluid-set",
+    title: "Super Deal Correction Fluid Set",
+    description: "Quick-drying white correction fluid, 12 ml bottles supplied as a set of 12.",
+    imageUrl: "/highlights/super-deal-correction-fluid-set.jpeg",
+    imageAlt: "Super Deal SD674 correction fluid set, showing the 12 ml bottles and carton packaging",
+    buttonLabel: "View product details",
+    href: "/products/super-deal-correction-fluid-set",
+    active: true,
+    showInBanner: false,
+    showInPopup: false,
+    showInHighlights: true,
+  },
 ];
 
 export function validatePromotions(input: unknown): Promotion[] {
@@ -100,8 +113,34 @@ export async function getPromotions(): Promise<Promotion[]> {
   try {
     await sql`CREATE TABLE IF NOT EXISTS site_content (content_key TEXT PRIMARY KEY, content JSONB NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`;
     await sql`INSERT INTO site_content (content_key, content) VALUES ('promotions', ${JSON.stringify(defaultPromotions)}::jsonb) ON CONFLICT (content_key) DO NOTHING`;
-    const rows = await sql`SELECT content FROM site_content WHERE content_key = 'promotions' LIMIT 1`;
-    return validatePromotions(rows[0]?.content);
+    const rows = await sql`
+      SELECT content,
+        EXISTS (SELECT 1 FROM site_content WHERE content_key = 'migration:super-deal-correction-fluid-highlight') AS highlight_migrated
+      FROM site_content WHERE content_key = 'promotions' LIMIT 1
+    `;
+    let value = rows[0]?.content;
+    const addition = defaultPromotions.find((item) => item.id === "super-deal-correction-fluid-set");
+    if (!rows[0]?.highlight_migrated && addition) {
+      const migrated = await sql`
+        WITH claim AS (
+          INSERT INTO site_content (content_key, content)
+          VALUES ('migration:super-deal-correction-fluid-highlight', 'true'::jsonb)
+          ON CONFLICT (content_key) DO NOTHING
+          RETURNING content_key
+        )
+        UPDATE site_content
+        SET content = content || ${JSON.stringify([addition])}::jsonb, updated_at = NOW()
+        WHERE content_key = 'promotions'
+          AND EXISTS (SELECT 1 FROM claim)
+          AND NOT EXISTS (
+            SELECT 1 FROM jsonb_array_elements(content) AS item(value)
+            WHERE item.value->>'id' = ${addition.id}
+          )
+        RETURNING content
+      `;
+      if (migrated[0]?.content) value = migrated[0].content;
+    }
+    return validatePromotions(value);
   } catch {
     return defaultPromotions;
   }

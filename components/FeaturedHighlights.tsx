@@ -19,7 +19,7 @@ export default function FeaturedHighlights({ promotions }: { promotions: Promoti
         {highlights.map((item, index) => (
           <article key={item.id} className="min-w-[86%] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm sm:min-w-0">
             <a href={item.imageUrl} target="_blank" rel="noopener noreferrer" aria-label={`View full image of ${item.title}`} className="block overflow-hidden bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand">
-              <Image unoptimized src={item.imageUrl} alt={item.imageAlt} width={1600} height={1300} sizes="(max-width: 640px) 86vw, (max-width: 1280px) 45vw, 570px" loading={index === 0 ? "eager" : "lazy"} className="h-64 w-full object-contain sm:h-72 lg:h-96" />
+              <Image unoptimized src={item.imageUrl} alt={item.imageAlt} width={1600} height={1300} sizes="(max-width: 640px) 86vw, (max-width: 1280px) 45vw, 570px" loading={index === 0 ? "eager" : "lazy"} className="h-48 w-full object-contain sm:h-56 lg:h-72" />
             </a>
             <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:p-5">
               <div>
