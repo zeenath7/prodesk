@@ -32,6 +32,10 @@ export default async function SuperDealPage() {
           <p className="text-xs font-bold uppercase tracking-widest text-brand">{superDealProducts.length} products</p>
           <h1 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl lg:text-5xl">Super Deal Products</h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">Browse Super Deal office and school stationery. View product details and request a wholesale quote from our Riyadh team.</p>
+          <div className="mt-6 flex flex-wrap items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 sm:justify-between sm:p-5">
+            <p className="text-sm font-semibold text-slate-900">Get 10% off with Super Deal — contact us through this website to request the offer.</p>
+            <Link href="/enquiry?offer=super-deal" className="btn-primary shrink-0">Request the 10% offer</Link>
+          </div>
         </div>
       </section>
       <section className="container-x py-8 sm:py-12" aria-label="Super Deal product catalogue">

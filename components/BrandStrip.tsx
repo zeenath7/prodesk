@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Brand } from "@/types";
 import { brandHref } from "@/lib/brand-links";
 
@@ -21,34 +20,25 @@ const brandLogos = [
   { name: "HP", image: "/brands/hp.svg" },
 ];
 
-export default function BrandStrip({ brands }: { brands: Brand[] }) {
+export default function BrandStrip({ brands, productBrands }: { brands: Brand[]; productBrands: string[] }) {
   const marqueeRef = useRef<HTMLDivElement>(null);
-  const pauseUntilRef = useRef(0);
-  const catalogueBrands = new Set(brands.map((brand) => brand.name));
-
-  const move = (direction: -1 | 1) => {
-    const marquee = marqueeRef.current;
-    const group = marquee?.querySelector<HTMLElement>(".brand-marquee-group");
-    const item = group?.querySelector<HTMLElement>(".brand-marquee-item");
-    if (!marquee || !group || !item) return;
-
-    const step = item.offsetWidth + parseFloat(getComputedStyle(group).gap || "0");
-    const groupWidth = group.offsetWidth;
-    if (direction < 0 && marquee.scrollLeft < step / 2) marquee.scrollLeft += groupWidth;
-    if (direction > 0 && marquee.scrollLeft >= groupWidth) marquee.scrollLeft -= groupWidth;
-    marquee.scrollBy({ left: direction * step, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  };
+  const catalogueBrands = new Set([...brands.map((brand) => brand.name), ...productBrands]);
 
   useEffect(() => {
     const marquee = marqueeRef.current;
     if (!marquee) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const firstGroup = marquee.querySelector<HTMLElement>(".brand-marquee-group");
+    let groupWidth = firstGroup?.offsetWidth ?? 0;
     let visible = false;
     let hovered = false;
     let touching = false;
+    let pauseUntil = 0;
+    let lastFrame = 0;
+    let frame = 0;
 
-    const pause = () => { pauseUntilRef.current = performance.now() + 8000; };
+    const pause = () => { pauseUntil = performance.now() + 3000; };
     const onPointerDown = () => { touching = true; pause(); };
     const onPointerUp = () => {
       if (touching) pause();
@@ -56,24 +46,32 @@ export default function BrandStrip({ brands }: { brands: Brand[] }) {
     };
     const onPointerEnter = (event: PointerEvent) => { if (event.pointerType === "mouse") hovered = true; };
     const onPointerLeave = () => { hovered = false; };
-    const advance = () => {
-      if (!visible || reducedMotion.matches || document.hidden || touching || hovered || performance.now() < pauseUntilRef.current || marquee.parentElement?.matches(":focus-within")) return;
-      move(1);
+    const advance = (now: number) => {
+      if (lastFrame && visible && !reducedMotion.matches && !document.hidden && !touching && !hovered && now >= pauseUntil && !marquee.matches(":focus-within") && groupWidth) {
+        // Move the scroll container itself so users can still swipe the logos.
+        marquee.scrollLeft += Math.min(now - lastFrame, 50) * 0.035;
+        if (marquee.scrollLeft >= groupWidth) marquee.scrollLeft -= groupWidth;
+      }
+      lastFrame = now;
+      frame = requestAnimationFrame(advance);
     };
 
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
+    const resizeObserver = new ResizeObserver(() => { groupWidth = firstGroup?.offsetWidth ?? 0; });
     observer.observe(marquee);
+    if (firstGroup) resizeObserver.observe(firstGroup);
     marquee.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("pointerup", onPointerUp);
     window.addEventListener("pointercancel", onPointerUp);
     marquee.addEventListener("pointerenter", onPointerEnter);
     marquee.addEventListener("pointerleave", onPointerLeave);
     marquee.addEventListener("wheel", pause, { passive: true });
-    const timer = window.setInterval(advance, 3200);
+    frame = requestAnimationFrame(advance);
 
     return () => {
-      window.clearInterval(timer);
+      cancelAnimationFrame(frame);
       observer.disconnect();
+      resizeObserver.disconnect();
       marquee.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("pointercancel", onPointerUp);
@@ -85,17 +83,11 @@ export default function BrandStrip({ brands }: { brands: Brand[] }) {
 
   return (
     <section aria-label="Brand logo carousel" className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-5 sm:px-6 sm:py-6">
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <h3 className="text-base font-bold text-slate-900 sm:text-lg">Explore our brands</h3>
-          <p className="mt-1 text-xs text-slate-500">Slide through the brands in our range</p>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <button type="button" onClick={() => { pauseUntilRef.current = performance.now() + 8000; move(-1); }} aria-label="Previous brand logos" className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-brand hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"><ChevronLeft className="h-5 w-5" aria-hidden="true" /></button>
-          <button type="button" onClick={() => { pauseUntilRef.current = performance.now() + 8000; move(1); }} aria-label="Next brand logos" className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-brand hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"><ChevronRight className="h-5 w-5" aria-hidden="true" /></button>
-        </div>
+      <div>
+        <h3 className="text-base font-bold text-slate-900 sm:text-lg">Explore our brands</h3>
+        <p className="mt-1 text-xs text-slate-500">A closer look at the brands in our range</p>
       </div>
-      <div ref={marqueeRef} className="brand-marquee mt-5" tabIndex={0} role="group" aria-label="Brand logos, swipe or use the arrow buttons to browse">
+      <div ref={marqueeRef} className="brand-marquee mt-5" tabIndex={0} role="group" aria-label="Brand logos moving right to left; swipe or use arrow keys to browse">
         <div className="brand-marquee-track">
           {[0, 1].map((copy) => (
             <div key={copy} className="brand-marquee-group" aria-hidden={copy === 1 ? true : undefined}>

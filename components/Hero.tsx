@@ -22,10 +22,10 @@ export default async function Hero() {
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-200 text-amber-900"><Tag className="h-5 w-5" aria-hidden="true" /></span>
             <div>
               <p className="text-lg font-extrabold text-slate-900">Get 10% off with Super Deal</p>
-              <p className="text-sm text-slate-700">Contact Super Deal through this website to request your 10% discount.</p>
+              <p className="text-sm text-slate-700">Explore Super Deal products and contact us to request your 10% discount.</p>
             </div>
           </div>
-          <Link href="/enquiry?offer=super-deal" className="btn-primary shrink-0">Contact us for the offer <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <Link href="/brands/super-deal" className="btn-primary shrink-0">Explore Super Deal products <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
         <FeaturedHighlights />
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">

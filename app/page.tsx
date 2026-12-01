@@ -81,7 +81,7 @@ export default async function Home() {
         <div className="mt-6 grid gap-5 sm:grid-cols-3">
           {brands.map((b) => <BrandCard key={b.name} brand={b} />)}
         </div>
-        <BrandStrip brands={brands} />
+        <BrandStrip brands={brands} productBrands={sharedProducts.map((product) => product.brand).filter(Boolean)} />
       </section>
 
       {/* Wholesale */}

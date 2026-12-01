@@ -74,9 +74,9 @@ export default function OfferPopup() {
         </button>
         <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-amber-200 text-amber-900"><Tag className="h-6 w-6" aria-hidden="true" /></span>
         <h2 id="offer-title" className="pr-8 text-2xl font-extrabold text-slate-900 sm:text-3xl">Get 10% off with Super Deal</h2>
-        <p id="offer-description" className="mt-3 text-base leading-relaxed text-slate-700">Contact Super Deal through this website to request your 10% discount.</p>
-        <Link href="/enquiry?offer=super-deal" onClick={dismiss} className="btn-primary mt-7 w-full sm:w-auto">
-          Contact us for the offer <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        <p id="offer-description" className="mt-3 text-base leading-relaxed text-slate-700">Explore Super Deal products, then contact us through this website to request your 10% discount.</p>
+        <Link href="/brands/super-deal" onClick={dismiss} className="btn-primary mt-7 w-full sm:w-auto">
+          Explore Super Deal products <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
     </div>
