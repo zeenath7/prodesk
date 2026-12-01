@@ -41,6 +41,24 @@ h1, h2, h3, h4 {
 
 .brand-marquee::-webkit-scrollbar { display: none; }
 
+.highlight-carousel {
+  container-type: inline-size;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.highlight-carousel::-webkit-scrollbar { display: none; }
+
+.highlight-group article { width: 86cqw; }
+
+@media (min-width: 640px) {
+  .highlight-group article { width: calc((100cqw - 3rem) / 2); }
+}
+
+@media (min-width: 768px) {
+  .highlight-group article { width: calc((100cqw - 3rem) / 3); }
+}
+
 .brand-marquee-track {
   display: flex;
   width: max-content;
@@ -72,6 +90,7 @@ h1, h2, h3, h4 {
 
 @media (prefers-reduced-motion: reduce) {
   .brand-marquee-group:nth-child(2) { display: none; }
+  .highlight-group:nth-child(2) { display: none; }
 }
 
 @layer components {

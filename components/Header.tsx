@@ -148,7 +148,7 @@ export default function Header({ productCountLabel }: { productCountLabel: strin
               type="button"
               onClick={openDrawer}
               className="flex items-center gap-1.5 sm:gap-2 rounded-lg border border-slate-300 bg-white px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs font-semibold text-slate-800 shadow-2xs hover:border-brand hover:text-brand transition-all"
-              aria-label={`Open quote basket with ${totalCount} items`}
+              aria-label={`Open quote basket with ${totalCount} ${totalCount === 1 ? "item" : "items"}`}
             >
               <ShoppingBag className="h-4 w-4 text-brand" />
               <span className="hidden sm:inline">Quote Basket</span>
