@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Building2, Check, CirclePlus, ImagePlus, Loader2, LogOut, Package, Pencil, Save, Search, Trash2, Upload, X } from "lucide-react";
+import { ArrowLeft, Building2, Check, CirclePlus, ImagePlus, Loader2, LogOut, Package, Pencil, Save, Search, Tag, Trash2, Upload, X } from "lucide-react";
 import Link from "next/link";
 import { brands, categories, products } from "@/data/catalog";
 import { company } from "@/data/company";
@@ -174,6 +174,7 @@ export default function AdminPanel() {
           <aside className="h-fit rounded-lg border border-slate-200 bg-white p-2 shadow-sm">
             <button onClick={() => setActive("products")} className={`admin-nav ${active === "products" ? "admin-nav-active" : ""}`}><Package className="h-4 w-4" /> Products</button>
             <button onClick={() => setActive("company")} className={`admin-nav ${active === "company" ? "admin-nav-active" : ""}`}><Building2 className="h-4 w-4" /> Company details</button>
+            <Link href="/admin/deals" className="admin-nav"><Tag className="h-4 w-4" /> Deals &amp; highlights</Link>
             <div className="mt-4 border-t border-slate-100 px-3 py-3 text-xs text-slate-500">
               <p className="font-semibold text-slate-700">Catalogue snapshot</p>
               <p className="mt-1">{items.length} products</p>

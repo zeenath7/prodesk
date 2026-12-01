@@ -11,6 +11,7 @@ import { getSharedCompany, getSharedProducts } from "@/lib/catalog-storage";
 import { MARKETING_PRODUCT_COUNT } from "@/lib/seo";
 import { getProductImageMap } from "@/lib/product-images";
 import { waLink } from "@/lib/utils";
+import { getPromotions } from "@/lib/promotions";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -59,10 +60,11 @@ export default async function Home() {
   const sharedProducts = await getSharedProducts();
   const imageOverrides = await getProductImageMap();
   const company = await getSharedCompany();
+  const promotions = await getPromotions();
   return (
     <main className="space-y-14 pb-16 sm:space-y-16">
-      <Hero />
-      <OfferPopup />
+      <Hero promotions={promotions} />
+      <OfferPopup promotion={promotions.find((item) => item.active && item.showInPopup) ?? null} />
 
       {/* Shop: categories on the left, popular products on the right */}
       <section id="categories" className="container-x scroll-mt-24">

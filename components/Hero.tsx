@@ -4,6 +4,7 @@ import { Check, ArrowRight, MessageCircle, Tag } from "lucide-react";
 import { waLink } from "@/lib/utils";
 import { getSharedCompany } from "@/lib/catalog-storage";
 import FeaturedHighlights from "@/components/FeaturedHighlights";
+import type { Promotion } from "@/lib/promotions";
 
 const trustPoints = [
   "National agent for Super Deal & Deluxe",
@@ -12,22 +13,23 @@ const trustPoints = [
   "Master carton wholesale rates for bulk orders",
 ];
 
-export default async function Hero() {
+export default async function Hero({ promotions }: { promotions: Promotion[] }) {
   const company = await getSharedCompany();
+  const banner = promotions.find((item) => item.active && item.showInBanner);
   return (
     <section className="bg-white border-b border-slate-200">
       <div className="container-x py-10 sm:py-14 lg:py-16">
-        <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        {banner && <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-200 text-amber-900"><Tag className="h-5 w-5" aria-hidden="true" /></span>
+            {banner.imageUrl ? <Image unoptimized src={banner.imageUrl} alt={banner.imageAlt || ""} width={80} height={80} className="h-16 w-16 shrink-0 rounded-lg object-contain" /> : <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-200 text-amber-900"><Tag className="h-5 w-5" aria-hidden="true" /></span>}
             <div>
-              <p className="text-lg font-extrabold text-slate-900">Get 10% off with Super Deal</p>
-              <p className="text-sm text-slate-700">View Super Deal products and contact us to request your 10% discount.</p>
+              <p className="text-lg font-extrabold text-slate-900">{banner.title}</p>
+              <p className="text-sm text-slate-700">{banner.description}</p>
             </div>
           </div>
-          <Link href="/brands/super-deal" className="btn-primary shrink-0">View Super Deal products <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-        </div>
-        <FeaturedHighlights />
+          <Link href={banner.href} className="btn-primary shrink-0">{banner.buttonLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+        </div>}
+        <FeaturedHighlights promotions={promotions} />
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Business Value Proposition */}
           <div className="lg:col-span-7 space-y-6">
