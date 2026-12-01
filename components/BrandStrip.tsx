@@ -49,7 +49,7 @@ export default function BrandStrip({ brands, productBrands }: { brands: Brand[];
     const advance = (now: number) => {
       if (lastFrame && visible && !reducedMotion.matches && !document.hidden && !touching && !hovered && now >= pauseUntil && !marquee.matches(":focus-within") && groupWidth) {
         // Move the scroll container itself so users can still swipe the logos.
-        marquee.scrollLeft += Math.min(now - lastFrame, 50) * 0.035;
+        marquee.scrollLeft += Math.min(now - lastFrame, 50) * 0.065;
         if (marquee.scrollLeft >= groupWidth) marquee.scrollLeft -= groupWidth;
       }
       lastFrame = now;
@@ -82,7 +82,7 @@ export default function BrandStrip({ brands, productBrands }: { brands: Brand[];
   }, []);
 
   return (
-    <section aria-label="Brand logo carousel" className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-5 sm:px-6 sm:py-6">
+    <section aria-label="Brand logo carousel" className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70 px-2 py-5 sm:px-6 sm:py-6">
       <div>
         <h3 className="text-base font-bold text-slate-900 sm:text-lg">Explore our brands</h3>
         <p className="mt-1 text-xs text-slate-500">A closer look at the brands in our range</p>
