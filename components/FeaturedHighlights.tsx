@@ -11,7 +11,7 @@ const highlights = [
     width: 1600,
     height: 1297,
     href: "/brands/super-deal",
-    action: "Explore Super Deal products",
+    action: "View Super Deal products",
   },
   {
     title: "Deli ET081 Paper Shredder",
