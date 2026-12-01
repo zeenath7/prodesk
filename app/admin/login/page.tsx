@@ -17,9 +17,6 @@ export default async function AdminLoginPage() {
       <div className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">ProDesk</p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight">Admin sign in</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Sessions are stored in Neon Postgres and expire after 12 hours.
-        </p>
         <div className="mt-6">
           <AdminLoginForm />
         </div>
