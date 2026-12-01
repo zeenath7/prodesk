@@ -64,7 +64,6 @@ export default async function CategoryPage({
   if (!cat) notFound();
 
   const items = allProducts.filter((product) => product.category === cat.slug);
-  const otherCategories = categories.filter((c) => c.slug !== cat.slug);
   const imageOverrides = await getProductImageMap();
 
   return (
@@ -128,23 +127,6 @@ export default async function CategoryPage({
           <ProductGrid products={allProducts} showFilters={true} initialCategory={cat.slug} imageOverrides={imageOverrides} />
         </Suspense>
 
-        {/* Other Categories Selector */}
-        <div className="mt-16 pt-10 border-t border-slate-200">
-          <h2 className="text-xl font-bold tracking-tight text-ink mb-4">
-            Explore Other Categories
-          </h2>
-          <div className="flex flex-wrap gap-2">
-            {otherCategories.map((c) => (
-              <Link
-                key={c.slug}
-                href={`/categories/${c.slug}`}
-                className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand hover:bg-brand-soft/30 transition-all shadow-2xs"
-              >
-                <span>{c.name}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
       </section>
     </main>
   );
