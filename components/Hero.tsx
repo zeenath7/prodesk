@@ -3,6 +3,7 @@ import { Check, ArrowRight, MessageCircle, Tag } from "lucide-react";
 import { waLink } from "@/lib/utils";
 import { getSharedCompany } from "@/lib/catalog-storage";
 import ProductPhoto from "@/components/ProductPhoto";
+import FeaturedHighlights from "@/components/FeaturedHighlights";
 import type { Product } from "@/types";
 
 const trustPoints = [
@@ -27,6 +28,7 @@ export default async function Hero({ featuredProducts, imageOverrides }: { featu
           </div>
           <Link href="/enquiry?offer=super-deal" className="btn-primary shrink-0">Contact us for the offer <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
+        <FeaturedHighlights />
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Business Value Proposition */}
           <div className="lg:col-span-7 space-y-6">
