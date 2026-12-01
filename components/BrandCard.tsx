@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Brand } from "@/types";
+import { brandHref } from "@/lib/brand-links";
 
 const brandDetails: Record<string, { role: string; desc: string }> = {
   "Super Deal": {
@@ -33,7 +34,7 @@ export default function BrandCard({ brand }: { brand: Brand }) {
         </div>
 
         <h3 className="mt-4 text-2xl font-extrabold text-slate-900 tracking-tight">
-          {brand.name}
+          <Link href={brandHref(brand.name)} className="hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand">{brand.name}</Link>
         </h3>
 
         <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -43,7 +44,7 @@ export default function BrandCard({ brand }: { brand: Brand }) {
 
       <div className="mt-6 pt-4 border-t border-slate-100">
         <Link
-          href={`/products?brand=${encodeURIComponent(brand.name)}`}
+          href={brandHref(brand.name)}
           className="inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:underline"
         >
           <span>View {brand.name} Catalogue</span>

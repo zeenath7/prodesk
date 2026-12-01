@@ -33,13 +33,17 @@ h1, h2, h3, h4 {
 }
 
 .brand-marquee {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
 }
+
+.brand-marquee::-webkit-scrollbar { display: none; }
 
 .brand-marquee-track {
   display: flex;
   width: max-content;
-  animation: brand-scroll 60s linear infinite;
 }
 
 .brand-marquee-group {
@@ -53,33 +57,20 @@ h1, h2, h3, h4 {
   display: flex;
   flex: none;
   width: 10rem;
-  height: 4.5rem;
+  height: 5rem;
   align-items: center;
   justify-content: center;
+  border: 1px solid rgb(226 232 240);
+  border-radius: 0.75rem;
+  background: white;
 }
 
 @media (max-width: 767px) {
-  .brand-marquee { overflow-x: auto; overscroll-behavior-x: contain; }
-  .brand-marquee-track { animation: none; }
   .brand-marquee-group { gap: 0.5rem; padding-right: 0.5rem; }
-  .brand-marquee-item { width: 8.25rem; height: 4rem; }
-}
-
-.brand-marquee:has(:focus-visible) .brand-marquee-track {
-  animation-play-state: paused;
-}
-
-@media (hover: hover) {
-  .brand-marquee:hover .brand-marquee-track { animation-play-state: paused; }
-}
-
-@keyframes brand-scroll {
-  to { transform: translateX(-50%); }
+  .brand-marquee-item { width: 8.25rem; height: 4.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brand-marquee { overflow-x: auto; }
-  .brand-marquee-track { animation: none; }
   .brand-marquee-group:nth-child(2) { display: none; }
 }
 

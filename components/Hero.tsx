@@ -35,7 +35,7 @@ export default async function Hero({ featuredProducts, imageOverrides }: { featu
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-              ProDesk is a wholesale stationery supplier in Riyadh, serving businesses, schools, universities, and retailers across Saudi Arabia with quality office and school stationery. Authorized distributor of <strong>Super Deal</strong> and <strong>Deluxe</strong>, with our in-house brand <strong>Azmak</strong>.
+              ProDesk is a wholesale stationery supplier in Riyadh, serving businesses, schools, universities, and retailers across Saudi Arabia with quality office and school stationery. Authorized distributor of <strong><Link href="/brands/super-deal" className="hover:text-brand hover:underline">Super Deal</Link></strong> and <strong>Deluxe</strong>, with our in-house brand <strong>Azmak</strong>.
             </p>
 
             {/* Action Buttons */}

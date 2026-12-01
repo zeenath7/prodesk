@@ -66,7 +66,6 @@ export default async function Home() {
     <main className="space-y-14 pb-16 sm:space-y-16">
       <Hero featuredProducts={featuredProducts} imageOverrides={imageOverrides} />
       <OfferPopup />
-      <BrandStrip brands={brands} />
 
       {/* Shop: categories on the left, popular products on the right */}
       <section id="categories" className="container-x scroll-mt-24">
@@ -85,6 +84,7 @@ export default async function Home() {
         <div className="mt-6 grid gap-5 sm:grid-cols-3">
           {brands.map((b) => <BrandCard key={b.name} brand={b} />)}
         </div>
+        <BrandStrip brands={brands} />
       </section>
 
       {/* Wholesale */}
