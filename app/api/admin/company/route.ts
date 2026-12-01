@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { ADMIN_SESSION_COOKIE, verifyAdminSession } from "@/lib/admin-session";
 import { getSharedCompany, saveSharedCompany } from "@/lib/catalog-storage";
 import { company, type CompanyInfo } from "@/data/company";
+import { isSameOrigin } from "@/lib/admin-request";
 
 export const runtime = "nodejs";
 
@@ -29,6 +30,7 @@ export async function GET(request: NextRequest) {
 
 export async function PUT(request: NextRequest) {
   if (!(await authenticated(request))) return NextResponse.json({ error: "Not authenticated." }, { status: 401 });
+  if (!isSameOrigin(request)) return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
   let body: { company?: unknown };
   try {
     body = await request.json();

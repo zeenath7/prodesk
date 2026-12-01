@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { ADMIN_SESSION_COOKIE, verifyAdminSession } from "@/lib/admin-session";
 import { getSharedProducts, saveSharedProducts } from "@/lib/catalog-storage";
 import type { Product } from "@/types";
+import { isSameOrigin } from "@/lib/admin-request";
 
 function validateProductItems(product: Product): boolean {
   if (product.items === undefined) return true;
@@ -22,6 +23,7 @@ export async function GET(request: NextRequest) {
 
 export async function PUT(request: NextRequest) {
   if (!(await authenticated(request))) return NextResponse.json({ error: "Not authenticated." }, { status: 401 });
+  if (!isSameOrigin(request)) return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
   let body: { products?: Product[] };
   try { body = await request.json(); } catch { return NextResponse.json({ error: "Invalid JSON." }, { status: 400 }); }
   if (!Array.isArray(body.products) || body.products.length > 5000) return NextResponse.json({ error: "Invalid product list." }, { status: 400 });

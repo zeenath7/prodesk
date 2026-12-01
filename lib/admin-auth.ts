@@ -1,4 +1,4 @@
-import { randomBytes, scrypt as scryptCallback, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, scrypt as scryptCallback, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 
@@ -35,6 +35,31 @@ export async function ensureAdminUsersTable(
       last_login_at TIMESTAMPTZ
     )
   `;
+}
+
+/** Atomic, shared throttle for each username; IP headers alone can be spoofed. */
+export async function isSharedLoginRateLimited(
+  sql: NeonQueryFunction<false, false>,
+  username: string,
+): Promise<boolean> {
+  await sql`
+    CREATE TABLE IF NOT EXISTS admin_login_attempts (
+      key TEXT PRIMARY KEY,
+      attempts INTEGER NOT NULL,
+      expires_at TIMESTAMPTZ NOT NULL
+    )
+  `;
+  await sql`DELETE FROM admin_login_attempts WHERE expires_at < NOW()`;
+  const key = createHash("sha256").update(username.toLowerCase()).digest("hex");
+  const rows = await sql`
+    INSERT INTO admin_login_attempts (key, attempts, expires_at)
+    VALUES (${key}, 1, NOW() + INTERVAL '10 minutes')
+    ON CONFLICT (key) DO UPDATE SET
+      attempts = CASE WHEN admin_login_attempts.expires_at <= NOW() THEN 1 ELSE admin_login_attempts.attempts + 1 END,
+      expires_at = CASE WHEN admin_login_attempts.expires_at <= NOW() THEN NOW() + INTERVAL '10 minutes' ELSE admin_login_attempts.expires_at END
+    RETURNING attempts
+  `;
+  return (rows[0] as { attempts: number }).attempts > 20;
 }
 
 export interface AdminUserRow {

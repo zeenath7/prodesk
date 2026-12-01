@@ -4,6 +4,8 @@ import { del, put } from "@vercel/blob";
 import { ADMIN_SESSION_COOKIE, verifyAdminSession } from "@/lib/admin-session";
 import { getSql } from "@/lib/admin-auth";
 import { products } from "@/data/catalog";
+import { isSameOrigin } from "@/lib/admin-request";
+import { matchesImageFormat } from "@/lib/image-validation";
 import {
   deleteProductImage,
   ensureProductImagesTable,
@@ -75,6 +77,7 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const auth = await requireAdmin(request);
   if (auth instanceof NextResponse) return auth;
+  if (!isSameOrigin(request)) return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
 
   const token = getBlobToken();
   const sql = getSql();
@@ -106,6 +109,9 @@ export async function POST(request: NextRequest) {
   }
   if (file.size > MAX_BYTES) {
     return NextResponse.json({ error: "Image must be 4 MB or smaller." }, { status: 400 });
+  }
+  if (!(await matchesImageFormat(file))) {
+    return NextResponse.json({ error: "The file does not match its image format." }, { status: 400 });
   }
 
   try {
@@ -148,6 +154,7 @@ export async function POST(request: NextRequest) {
 export async function DELETE(request: NextRequest) {
   const auth = await requireAdmin(request);
   if (auth instanceof NextResponse) return auth;
+  if (!isSameOrigin(request)) return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
 
   const token = getBlobToken();
   const sql = getSql();

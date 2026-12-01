@@ -12,21 +12,22 @@ import {
   getBootstrapCredentials,
   getSql,
   hashPassword,
+  isSharedLoginRateLimited,
   markAdminLogin,
   verifyPassword,
 } from "@/lib/admin-auth";
+import { isSameOrigin } from "@/lib/admin-request";
 
 export const runtime = "nodejs";
 
-// Best-effort per-instance login throttling. For multi-instance production,
-// move this to a shared store (Neon table / Redis).
+// An additional per-instance throttle for non-database deployments and IP bursts.
 const attempts = new Map<string, { count: number; resetAt: number }>();
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_ATTEMPTS = 10;
 
 function clientKey(request: NextRequest): string {
   return (
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim().slice(0, 128) ||
     "unknown"
   );
 }
@@ -35,6 +36,10 @@ function isRateLimited(key: string): boolean {
   const now = Date.now();
   const entry = attempts.get(key);
   if (!entry || now > entry.resetAt) {
+    if (attempts.size >= 5000) {
+      for (const [ip, value] of attempts) if (value.resetAt <= now) attempts.delete(ip);
+      if (!attempts.has(key) && attempts.size >= 5000) return true;
+    }
     attempts.set(key, { count: 1, resetAt: now + WINDOW_MS });
     return false;
   }
@@ -43,6 +48,10 @@ function isRateLimited(key: string): boolean {
 }
 
 export async function POST(request: NextRequest) {
+  if (!isSameOrigin(request)) return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
+  if (Number(request.headers.get("content-length")) > 8192) {
+    return NextResponse.json({ error: "Request body is too large." }, { status: 413 });
+  }
   const key = clientKey(request);
   if (isRateLimited(key)) {
     return NextResponse.json(
@@ -53,7 +62,7 @@ export async function POST(request: NextRequest) {
 
   if (!getAuthSecret()) {
     return NextResponse.json(
-      { error: "Admin authentication is not configured (AUTH_SECRET missing)." },
+      { error: "Admin sign-in is unavailable. Try again later." },
       { status: 503 },
     );
   }
@@ -78,6 +87,9 @@ export async function POST(request: NextRequest) {
   if (sql) {
     try {
       await ensureAdminUsersTable(sql);
+      if (await isSharedLoginRateLimited(sql, username)) {
+        return NextResponse.json({ error: "Too many login attempts. Try again in a few minutes." }, { status: 429 });
+      }
     } catch {
       return NextResponse.json(
         { error: "Admin database is unavailable. Try again later." },

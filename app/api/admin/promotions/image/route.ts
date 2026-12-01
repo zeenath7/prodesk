@@ -3,6 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { put } from "@vercel/blob";
 import { ADMIN_SESSION_COOKIE, verifyAdminSession } from "@/lib/admin-session";
 import { getBlobToken } from "@/lib/product-images";
+import { isSameOrigin } from "@/lib/admin-request";
+import { matchesImageFormat } from "@/lib/image-validation";
 
 export const runtime = "nodejs";
 
@@ -12,6 +14,7 @@ export async function POST(request: NextRequest) {
   if (!(await verifyAdminSession(request.cookies.get(ADMIN_SESSION_COOKIE)?.value ?? ""))) {
     return NextResponse.json({ error: "Not authenticated." }, { status: 401 });
   }
+  if (!isSameOrigin(request)) return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
   const token = getBlobToken();
   if (!token) return NextResponse.json({ error: "Image uploads require a Vercel Blob store." }, { status: 503 });
   let file: File | null = null;
@@ -27,11 +30,7 @@ export async function POST(request: NextRequest) {
   }
   const ext = ({ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" } as Record<string, string>)[file.type];
   if (!ext) return NextResponse.json({ error: "Only JPEG, PNG and WebP images are allowed." }, { status: 400 });
-  const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
-  const jpeg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
-  const png = bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
-  const webp = String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" && String.fromCharCode(...bytes.slice(8, 12)) === "WEBP";
-  if (!(ext === "jpg" && jpeg || ext === "png" && png || ext === "webp" && webp)) {
+  if (!(await matchesImageFormat(file))) {
     return NextResponse.json({ error: "The file does not match its image format." }, { status: 400 });
   }
   try {
