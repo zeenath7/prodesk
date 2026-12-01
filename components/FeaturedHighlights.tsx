@@ -20,8 +20,8 @@ const highlights = [
     alt: "Deli ET081 white paper shredder and its product specifications",
     width: 1179,
     height: 1182,
-    href: "/enquiry",
-    action: "Enquire about ET081",
+    href: "/products/deli-et081-paper-shredder",
+    action: "View ET081 details",
   },
 ] as const;
 

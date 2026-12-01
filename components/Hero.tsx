@@ -1,10 +1,9 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Check, ArrowRight, MessageCircle, Tag } from "lucide-react";
 import { waLink } from "@/lib/utils";
 import { getSharedCompany } from "@/lib/catalog-storage";
-import ProductPhoto from "@/components/ProductPhoto";
 import FeaturedHighlights from "@/components/FeaturedHighlights";
-import type { Product } from "@/types";
 
 const trustPoints = [
   "National agent for Super Deal & Deluxe",
@@ -13,7 +12,7 @@ const trustPoints = [
   "Master carton wholesale rates for bulk orders",
 ];
 
-export default async function Hero({ featuredProducts, imageOverrides }: { featuredProducts: Product[]; imageOverrides: Record<string, string> }) {
+export default async function Hero() {
   const company = await getSharedCompany();
   return (
     <section className="bg-white border-b border-slate-200">
@@ -77,22 +76,27 @@ export default async function Hero({ featuredProducts, imageOverrides }: { featu
             </div>
           </div>
 
-          {/* Right Column: featured products visible on arrival */}
+          {/* Right Column: ProDesk showroom and distribution hub */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 shadow-sm sm:p-5">
-              <div className="mb-4 flex items-center justify-between gap-3">
-                <div><p className="text-xs font-bold uppercase tracking-widest text-brand">Featured products</p><p className="mt-1 text-sm text-slate-600">Explore our stationery range</p></div>
-                <Link href="/products" className="shrink-0 text-xs font-bold text-brand hover:underline">See all <span aria-hidden="true">→</span></Link>
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white p-2 shadow-sm">
+              <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-slate-100">
+                <Image
+                  src="/hero-stationery-home-v2.png"
+                  alt="ProDesk office stationery products and warehouse inventory"
+                  width={1200}
+                  height={800}
+                  className="h-full w-full object-cover"
+                  loading="eager"
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                />
               </div>
-              <div className="grid grid-cols-3 gap-2 sm:gap-3">
-                {featuredProducts.map((product) => (
-                  <Link key={product.slug} href={`/products/${product.slug}`} className="group min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 transition-colors hover:border-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand">
-                    <div aria-hidden="true" className="relative aspect-square overflow-hidden rounded-lg bg-white">
-                      <ProductPhoto slug={product.slug} name={product.name} src={imageOverrides[product.slug]} className="absolute inset-0 transition-transform group-hover:scale-105" />
-                    </div>
-                    <p className="mt-2 line-clamp-2 min-h-8 text-[11px] font-semibold leading-4 text-slate-800 sm:text-xs">{product.name}</p>
-                  </Link>
-                ))}
+
+              <div className="flex items-center justify-between p-3 text-xs text-slate-600">
+                <div>
+                  <p className="font-bold text-slate-900">ProDesk Showroom &amp; Distribution Hub</p>
+                  <p className="text-slate-500">Talha Bin Malik St &amp; Al Hawari, Riyadh</p>
+                </div>
+                <Link href="/contact" className="font-semibold text-brand hover:underline">View Location →</Link>
               </div>
             </div>
           </div>

@@ -59,12 +59,9 @@ export default async function Home() {
   const sharedProducts = await getSharedProducts();
   const imageOverrides = await getProductImageMap();
   const company = await getSharedCompany();
-  const featuredProducts = ["magnetic-clips", "expanding-file", "white-board-marker"]
-    .map((slug) => sharedProducts.find((product) => product.slug === slug))
-    .filter((product): product is (typeof sharedProducts)[number] => Boolean(product));
   return (
     <main className="space-y-14 pb-16 sm:space-y-16">
-      <Hero featuredProducts={featuredProducts} imageOverrides={imageOverrides} />
+      <Hero />
       <OfferPopup />
 
       {/* Shop: categories on the left, popular products on the right */}

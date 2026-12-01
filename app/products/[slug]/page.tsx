@@ -123,7 +123,7 @@ export default async function ProductPage({
                 </span>
               )}
 
-              <span className="absolute top-3 right-3 rounded bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-800 border border-emerald-200">
+              <span className={`absolute top-3 right-3 rounded border px-2 py-0.5 text-xs font-semibold ${p.availability === "Enquire" ? "border-slate-200 bg-white text-slate-700" : "border-emerald-200 bg-emerald-50 text-emerald-800"}`}>
                 {p.availability || "In Stock"}
               </span>
             </div>

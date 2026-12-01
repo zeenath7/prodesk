@@ -56,7 +56,7 @@ export default function ProductCard({ product: p, imageUrl }: { product: Product
             </span>
           )}
 
-          <span className="absolute top-2 right-2 rounded bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 border border-emerald-200">
+          <span className={`absolute top-2 right-2 rounded border px-2 py-0.5 text-[10px] font-semibold ${p.availability === "Enquire" ? "border-slate-200 bg-white text-slate-700" : "border-emerald-200 bg-emerald-50 text-emerald-800"}`}>
             {p.availability || "In Stock"}
           </span>
         </Link>

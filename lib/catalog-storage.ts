@@ -12,8 +12,31 @@ export async function getSharedProducts(): Promise<Product[]> {
     await sql`CREATE TABLE IF NOT EXISTS site_content (content_key TEXT PRIMARY KEY, content JSONB NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`;
     await sql`INSERT INTO site_content (content_key, content) VALUES ('products', ${JSON.stringify(products)}::jsonb) ON CONFLICT (content_key) DO NOTHING`;
     const rows = await sql`SELECT content FROM site_content WHERE content_key = 'products' LIMIT 1`;
-    const value = rows[0]?.content as Product[] | undefined;
+    let value = rows[0]?.content as Product[] | undefined;
     if (!Array.isArray(value)) return products;
+    // Add the newly published shredder once to existing admin-managed catalogues.
+    // The marker means an admin can remove it later without it being re-added.
+    const shredder = products.find((product) => product.slug === "deli-et081-paper-shredder");
+    if (shredder && !value.some((product) => product.slug === shredder.slug)) {
+      const migrated = await sql`
+        WITH claim AS (
+          INSERT INTO site_content (content_key, content)
+          VALUES ('migration:deli-et081-paper-shredder', 'true'::jsonb)
+          ON CONFLICT (content_key) DO NOTHING
+          RETURNING content_key
+        )
+        UPDATE site_content
+        SET content = content || ${JSON.stringify([shredder])}::jsonb, updated_at = NOW()
+        WHERE content_key = 'products'
+          AND EXISTS (SELECT 1 FROM claim)
+          AND NOT EXISTS (
+            SELECT 1 FROM jsonb_array_elements(content) AS item(value)
+            WHERE item.value->>'slug' = ${shredder.slug}
+          )
+        RETURNING content
+      `;
+      if (migrated[0]?.content) value = migrated[0].content as Product[];
+    }
     // Repair products saved before the category slug was corrected in the source catalogue.
     const normalized = value.map((product) => {
       const category = getProductCategorySlug(product);
