@@ -90,7 +90,7 @@ h1, h2, h3, h4 {
 
 @media (prefers-reduced-motion: reduce) {
   .brand-marquee-group:nth-child(2) { display: none; }
-  .highlight-group:nth-child(2) { display: none; }
+  .highlight-group:not(:nth-child(2)) { display: none; }
 }
 
 @layer components {
