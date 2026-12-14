@@ -61,9 +61,10 @@ export default async function Home() {
   const imageOverrides = await getProductImageMap();
   const company = await getSharedCompany();
   const promotions = await getPromotions();
+  const homepagePromotions = promotions.filter((promotion) => promotion.id !== "deli-et081");
   return (
     <main className="space-y-14 pb-16 sm:space-y-16">
-      <Hero promotions={promotions} />
+      <Hero promotions={homepagePromotions} />
       <OfferPopup promotion={promotions.find((item) => item.active && item.showInPopup) ?? null} />
 
       {/* Shop: categories on the left, popular products on the right */}
